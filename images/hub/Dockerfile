@@ -33,8 +33,8 @@ RUN --mount=type=cache,target=${PIP_CACHE_DIR} \
         # in default-stage.
         #
         py-spy \
-    && ls -la /tmp/wheels/jupyterhub-5.2.1-py3-none-any.whl \
-    && mkdir -p /tmp/test && cd /tmp/test && unzip /tmp/wheels/jupyterhub-5.2.1-py3-none-any.whl \
+    && ls -la /tmp/wheels/jupyterhub-5.5.5-py3-none-any.whl \
+    && mkdir -p /tmp/test && cd /tmp/test && unzip /tmp/wheels/jupyterhub-5.5.5-py3-none-any.whl \
     && ls -la /tmp/test/jupyterhub/alembic.ini
 
 # The final stage - slim version
@@ -101,8 +101,8 @@ RUN --mount=type=cache,target=${PIP_CACHE_DIR} \
         --no-build-isolation \
         --find-links=/tmp/wheels/ \
         -r /tmp/requirements.txt \
-    && ls -la /tmp/wheels/jupyterhub-5.2.1-py3-none-any.whl \
-    && mkdir -p /tmp/test && cd /tmp/test && unzip /tmp/wheels/jupyterhub-5.2.1-py3-none-any.whl \
+    && ls -la /tmp/wheels/jupyterhub-5.5.5-py3-none-any.whl \
+    && mkdir -p /tmp/test && cd /tmp/test && unzip /tmp/wheels/jupyterhub-5.5.5-py3-none-any.whl \
     && cp /tmp/test/jupyterhub/alembic.ini /usr/local/lib/python3.12/site-packages/jupyterhub/alembic.ini
 
 WORKDIR /srv/jupyterhub
